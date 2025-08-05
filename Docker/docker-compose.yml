@@ -1,0 +1,13 @@
+version: '3'
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto
+    container_name: mosquitto
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - S:\\My-GitHub\\MyMQTT\\Docker\\config:/mosquitto/config
+      - S:\\My-GitHub\\MyMQTT\\Docker\\data:/mosquitto/data
+      - S:\\My-GitHub\\MyMQTT\\Docker\\log:/mosquitto/log
