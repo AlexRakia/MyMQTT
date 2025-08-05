@@ -1,6 +1,8 @@
 ﻿using Newtonsoft.Json;
 using System;
+using System.Linq;
 using System.Text;
+using System.Threading;
 using uPLibrary.Networking.M2Mqtt;
 using uPLibrary.Networking.M2Mqtt.Messages;
 
@@ -34,8 +36,9 @@ namespace Simple_MQTT
 				{
 					Console.WriteLine("Connected to MQTT broker successfully!");
 
-					// Subscribe to topics
-					SubscribeToTopics();
+					Console.Write("Provide a topic to consume: ");
+					var topic = Console.ReadLine();
+					SubscribeToTopics(topic);
 
 					// Keep the application running
 					Console.WriteLine("Press any key to exit...");
@@ -59,13 +62,27 @@ namespace Simple_MQTT
 			}
 		}
 
-		private void SubscribeToTopics()
+		private void RunInteractively()
 		{
-			string[] topics = { "home/temperature", "home/humidity", "sensors/+/status" };
-			byte[] qosLevels = { MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE,
-							MqttMsgBase.QOS_LEVEL_AT_MOST_ONCE,
-							MqttMsgBase.QOS_LEVEL_EXACTLY_ONCE };
+			Thread.Sleep(3000);
+			Console.Write("Provide a topic to consume: ");
+			var topic = Console.ReadLine();
+			SubscribeToTopics(topic);
+		}
 
+		private void SubscribeToTopics(string topic = "")
+		{
+			byte[] qosLevels = {    MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE,
+									MqttMsgBase.QOS_LEVEL_AT_MOST_ONCE,
+									MqttMsgBase.QOS_LEVEL_EXACTLY_ONCE      };
+
+			string[] topics;
+			topics = new string[] { "home/temperature", "home/humidity", "sensors/+/status" };
+			if (!string.IsNullOrEmpty(topic))
+			{
+				topics = topics.Append<string>(topic).ToArray();
+				qosLevels = qosLevels.Append<byte>(MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE).ToArray();
+			}
 			_mqttClient.Subscribe(topics, qosLevels);
 			Console.WriteLine("Subscribed to topics");
 		}

@@ -39,6 +39,7 @@ namespace Simple_MQTT
 					// Publish some messages
 					PublishMessages();
 
+					RunInteractivly();
 					// Keep the application running
 					Console.WriteLine("Press any key to exit...");
 					Console.ReadKey();
@@ -61,6 +62,18 @@ namespace Simple_MQTT
 			}
 		}
 
+		private void RunInteractivly()
+		{
+			Console.Write("# Provide a Topic for a Producer: ");
+			var topic = Console.ReadLine();
+			while (true)
+			{
+				Console.Write("# Provide a Message to send: ");
+				var message = Console.ReadLine();
+				_mqttClient.Publish(topic, Encoding.UTF8.GetBytes(message), MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE, true);
+				Console.WriteLine($"Published message: '{message}'");
+			}
+		}
 
 		private void PublishMessages()
 		{

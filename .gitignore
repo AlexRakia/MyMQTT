@@ -2,3 +2,6 @@
 /Simple-MQTT/Subscriber/obj
 /Simple-MQTT/Publisher/obj
 /Simple-MQTT/Simple-MQTT/obj
+/Simple-MQTT/Output/Debug
+/Simple-MQTT/Output/Release/*.pdb
+/Simple-MQTT/Output/Release/Newtonsoft.Json.xml
